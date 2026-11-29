@@ -7,7 +7,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o studykit-project.zip -d .
+      - name: Unpack project
+        run: |
+          ZIP=$(ls studykit-app.zip studykit-project*.zip 2>/dev/null | head -1)
+          echo "using $ZIP"
+          unzip -o "$ZIP" -d .
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - name: Android SDK
